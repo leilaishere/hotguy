@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💕 特别的惊喜</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ffc3e1 0%, #ffb3d9 50%, #ff9ec9 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            position: relative;
+        }
+
+        .initial-screen {
+            animation: fadeIn 1s ease-in;
+        }
+
+        .cat-container {
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+
+        .cat-container:hover {
+            transform: scale(1.1);
+        }
+
+        .cat-avatar {
+            width: 250px;
+            height: 250px;
+            background: linear-gradient(135deg, #ffb3d9, #ffc9e4);
+            border-radius: 50%;
+            position: relative;
+            box-shadow: 0 15px 50px rgba(255, 105, 180, 0.5);
+            animation: float 3s ease-in-out infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 150px;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .hint-text {
+            margin-top: 30px;
+            font-size: 24px;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(255, 105, 180, 0.6);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.6;
+            }
+        }
+
+        .surprise-screen {
+            display: none;
+            animation: zoomIn 0.8s ease-out;
+        }
+
+        .surprise-screen.active {
+            display: block;
+        }
+
+        @keyframes zoomIn {
+            0% {
+                transform: scale(0);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .handsome-guy {
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(135deg, #ffb3d9, #ffc9e4);
+            border-radius: 20px;
+            margin: 0 auto;
+            box-shadow: 0 15px 50px rgba(255, 105, 180, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 120px;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            25% {
+                transform: scale(1.05);
+            }
+            50% {
+                transform: scale(1);
+            }
+            75% {
+                transform: scale(1.05);
+            }
+        }
+
+        .love-message {
+            margin-top: 40px;
+            font-size: 42px;
+            font-weight: 900;
+            color: #ffffff;
+            text-shadow: 
+                0 0 20px rgba(255, 105, 180, 0.8),
+                0 0 40px rgba(255, 105, 180, 0.6),
+                3px 3px 10px rgba(150, 50, 100, 0.9);
+            padding: 25px 35px;
+            background: rgba(255, 105, 180, 0.3);
+            border-radius: 20px;
+            backdrop-filter: blur(5px);
+            border: 3px solid rgba(255, 255, 255, 0.6);
+            animation: slideUp 1s ease-out;
+            letter-spacing: 2px;
+        }
+
+        @keyframes slideUp {
+            0% {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            100% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 30px;
+            animation: floatHeart 4s ease-in-out infinite;
+            opacity: 0;
+        }
+
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-500px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+            }
+            100% {
+                opacity: 1;
+            }
+        }
+
+        .reset-btn {
+            margin-top: 30px;
+            padding: 15px 40px;
+            font-size: 18px;
+            background: linear-gradient(45deg, #ff8ab8, #ffb3d9);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(255, 105, 180, 0.4);
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .reset-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 105, 180, 0.6);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="initial-screen" id="initialScreen">
+            <div class="cat-container" id="catContainer">
+                <div class="cat-avatar">
+                    🐱
+                </div>
+            </div>
+            <div class="hint-text">💕 点击猫咪看惊喜 💕</div>
+        </div>
+
+        <div class="surprise-screen" id="surpriseScreen">
+            <div class="handsome-guy">
+                😎
+            </div>
+            <div class="love-message">
+                帅哥以后就让我来保护你 💖
+            </div>
+            <button class="reset-btn" id="resetBtn">再来一次</button>
+        </div>
+
+        <div class="hearts" id="hearts"></div>
+    </div>
+
+    <audio id="kissSound" preload="auto">
+        <source src="https://assets.mixkit.co/active_storage/sfx/2020/2020-preview.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const catContainer = document.getElementById('catContainer');
+        const initialScreen = document.getElementById('initialScreen');
+        const surpriseScreen = document.getElementById('surpriseScreen');
+        const kissSound = document.getElementById('kissSound');
+        const heartsContainer = document.getElementById('hearts');
+        const resetBtn = document.getElementById('resetBtn');
+
+        function createHearts() {
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart';
+                    heart.innerHTML = '💗';
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.animationDelay = Math.random() * 2 + 's';
+                    heartsContainer.appendChild(heart);
+
+                    setTimeout(() => {
+                        heart.remove();
+                    }, 4000);
+                }, i * 100);
+            }
+        }
+
+        catContainer.addEventListener('click', () => {
+            // 播放亲吻音效
+            kissSound.play().catch(err => {
+                console.log('音频播放失败:', err);
+                // 如果音频加载失败，依然显示惊喜
+            });
+
+            // 创建飘落的爱心
+            createHearts();
+
+            // 切换画面
+            setTimeout(() => {
+                initialScreen.style.display = 'none';
+                surpriseScreen.classList.add('active');
+            }, 500);
+        });
+
+        resetBtn.addEventListener('click', () => {
+            surpriseScreen.classList.remove('active');
+            initialScreen.style.display = 'block';
+            heartsContainer.innerHTML = '';
+        });
+
+        // 备用音效链接（如果第一个链接无法使用）
+        kissSound.addEventListener('error', () => {
+            // 可以替换为本地音频文件
+            console.log('使用备用音效方案');
+        });
+    </script>
+</body>
+</html>
